@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Initialization Canvas</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #d7dce3;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --ok-soft: #dcfce7;
+      --warn-soft: #fef3c7;
+      --risk-soft: #fee2e2;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.4;
+    }
+
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-end;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 14px;
+    }
+
+    .meta {
+      min-width: 280px;
+      display: grid;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .meta div {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .line-input {
+      min-height: 26px;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+    }
+
+    .canvas {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      min-height: 150px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      color: #111827;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: none;
+      white-space: nowrap;
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+
+    label {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .write {
+      min-height: 28px;
+      border: 1px dashed #c4cad4;
+      border-radius: 6px;
+      background: #fbfcfe;
+    }
+
+    .write.tall {
+      min-height: 70px;
+    }
+
+    .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .service-grid,
+    .command-grid,
+    .docs-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .service-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .command-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .docs-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .chip {
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 12px;
+      background: #fbfcfe;
+      color: #374151;
+    }
+
+    .ok { background: var(--ok-soft); }
+    .warn { background: var(--warn-soft); }
+    .risk { background: var(--risk-soft); }
+
+    .footer {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 980px) {
+      header {
+        display: block;
+      }
+
+      .meta {
+        margin-top: 16px;
+      }
+
+      .span-3,
+      .span-4,
+      .span-5,
+      .span-6,
+      .span-7,
+      .span-8 {
+        grid-column: span 12;
+      }
+
+      .service-grid,
+      .command-grid,
+      .docs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        max-width: none;
+        padding: 14mm;
+      }
+
+      .card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <h1>Project Initialization Canvas</h1>
+        <p class="subtitle">Use this one-page board to align project identity, smallest useful version, Docker Compose services, commands, docs, security, and first implementation issue.</p>
+      </div>
+      <section class="meta" aria-label="Project metadata">
+        <div><span>Project</span><span class="line-input"></span></div>
+        <div><span>Key</span><span class="line-input"></span></div>
+        <div><span>Owner</span><span class="line-input"></span></div>
+      </section>
+    </header>
+
+    <section class="canvas" aria-label="Project canvas">
+      <article class="card span-4">
+        <h2>1. Problem <span class="tag">why</span></h2>
+        <div class="field"><label>Problem being solved</label><div class="write tall"></div></div>
+        <div class="field"><label>Primary users</label><div class="write"></div></div>
+        <div class="field"><label>Out of scope</label><div class="write"></div></div>
+      </article>
+
+      <article class="card span-4">
+        <h2>2. Smallest Useful Version <span class="tag">scope</span></h2>
+        <div class="field"><label>Core feature 1</label><div class="write"></div></div>
+        <div class="field"><label>Core feature 2</label><div class="write"></div></div>
+        <div class="field"><label>Core feature 3</label><div class="write"></div></div>
+        <div class="field"><label>Release success criteria</label><div class="write"></div></div>
+      </article>
+
+      <article class="card span-4">
+        <h2>3. Stack <span class="tag">how</span></h2>
+        <div class="field"><label>Runtime / language</label><div class="write"></div></div>
+        <div class="field"><label>Backend</label><div class="write"></div></div>
+        <div class="field"><label>Frontend / mobile</label><div class="write"></div></div>
+        <div class="field"><label>Database / package manager</label><div class="write"></div></div>
+      </article>
+
+      <article class="card span-6">
+        <h2>4. Docker Compose Services <span class="tag">local infra</span></h2>
+        <div class="service-grid">
+          <div class="chip">API</div>
+          <div class="chip">Web</div>
+          <div class="chip ok">Database</div>
+          <div class="chip">Cache</div>
+          <div class="chip">Queue</div>
+          <div class="chip">Mail testing</div>
+          <div class="chip">Object storage</div>
+          <div class="chip">Search</div>
+          <div class="chip">Other</div>
+        </div>
+      </article>
+
+      <article class="card span-6">
+        <h2>5. Commands <span class="tag">must know</span></h2>
+        <div class="command-grid">
+          <div class="field"><label>Install</label><div class="write"></div></div>
+          <div class="field"><label>Docker up</label><div class="write"></div></div>
+          <div class="field"><label>Docker down</label><div class="write"></div></div>
+          <div class="field"><label>Dev</label><div class="write"></div></div>
+          <div class="field"><label>Test</label><div class="write"></div></div>
+          <div class="field"><label>Lint / build / type check</label><div class="write"></div></div>
+        </div>
+      </article>
+
+      <article class="card span-4">
+        <h2>6. GitHub Flow <span class="tag">tracking</span></h2>
+        <div class="field"><label>Ticket format</label><div class="write"></div></div>
+        <div class="field"><label>Branch example</label><div class="write"></div></div>
+        <div class="field"><label>PR title example</label><div class="write"></div></div>
+        <div class="field"><label>Commit example</label><div class="write"></div></div>
+      </article>
+
+      <article class="card span-4">
+        <h2>7. Required Docs <span class="tag">only if useful</span></h2>
+        <div class="docs-grid">
+          <div class="chip ok">Project profile</div>
+          <div class="chip ok">AGENTS.md</div>
+          <div class="chip ok">PR template</div>
+          <div class="chip warn">ADR</div>
+          <div class="chip warn">OpenAPI</div>
+          <div class="chip warn">Feature specs</div>
+        </div>
+      </article>
+
+      <article class="card span-4">
+        <h2>8. Security And CI <span class="tag">baseline</span></h2>
+        <div class="field"><label>Dependency check</label><div class="write"></div></div>
+        <div class="field"><label>Dependabot / CodeQL</label><div class="write"></div></div>
+        <div class="field"><label>Secrets handling</label><div class="write"></div></div>
+        <div class="field"><label>Baseline CI</label><div class="write"></div></div>
+      </article>
+
+      <article class="card span-12">
+        <h2>9. First Issue <span class="tag">ready to build</span></h2>
+        <div class="command-grid">
+          <div class="field"><label>Ticket ID</label><div class="write"></div></div>
+          <div class="field"><label>Context</label><div class="write"></div></div>
+          <div class="field"><label>Acceptance criteria</label><div class="write tall"></div></div>
+          <div class="field"><label>Implementation pointers</label><div class="write tall"></div></div>
+          <div class="field"><label>Verification method</label><div class="write tall"></div></div>
+          <div class="field"><label>Docs/specs required</label><div class="write tall"></div></div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>Use with MANDATORY_RULES.md and PROJECT_BOOTSTRAP.md.</span>
+      <span>Print or open in browser preview.</span>
+    </footer>
+  </main>
+</body>
+</html>
